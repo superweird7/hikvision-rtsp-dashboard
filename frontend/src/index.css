@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background-color: #111827;
+}
+
+.camera-grid {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+}
+
+.camera-grid.grid-1x1 {
+  grid-template-columns: 1fr;
+}
+
+.camera-grid.grid-2x2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.camera-grid.grid-3x3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.camera-grid.grid-4x4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.camera-cell {
+  position: relative;
+  background-color: #1f2937;
+  overflow: hidden;
+}
+
+.camera-cell video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000;
+}
+
+.camera-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 8px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+  color: white;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-indicator.online {
+  background-color: #22c55e;
+}
+
+.status-indicator.offline {
+  background-color: #ef4444;
+}
+
+.status-indicator.connecting {
+  background-color: #eab308;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
